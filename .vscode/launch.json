@@ -1,0 +1,51 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        // ESTA ES LA CONFIGURACIÓN DE EJECUCIÓN (LAUNCH) QUE NECESITAS
+        // Hará que F5 primero compile usando tu tasks.json y luego ejecute el .exe
+        {
+            "name": "C++: MinGW - Compilar y Ejecutar (suma_fracciones)",
+            "type": "cppdbg",
+            "request": "launch",
+            // Asegúrate de que este nombre coincida con el "-o" de tu tasks.json
+            "program": "${workspaceFolder}\\suma_fracciones.exe", 
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": true,
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:\\MinGW\\bin\\gdb.exe", // <--- Verifica si esta ruta es correcta para tu instalación
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            // Esto llama a tu tarea de compilación del tasks.json ANTES de intentar ejecutar
+            "preLaunchTask": "C/C++: g++.exe build active file" 
+        },
+        // CONFIGURACIÓN DE ADJUNTAR (ATTACH) MANTENIDA POR SI LA NECESITAS
+        {
+            "name": "(gdb) Attach",
+            "type": "cppdbg",
+            "request": "attach",
+            "program": "${workspaceFolder}/a.exe", // Usar un valor por defecto
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:\\MinGW\\bin\\gdb.exe", // <--- Verifica si esta ruta es correcta
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set Disassembly Flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                }
+            ]
+        }
+    ]
+}
